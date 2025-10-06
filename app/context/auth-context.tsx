@@ -1,24 +1,25 @@
 "use client"
+import { authService } from "@/feats/auth/auth-service"
 import { JwtPayload } from "@/feats/auth/jwt-payload"
 import { createContext, ReactNode, useContext, useState } from "react"
+import useSWR from "swr"
 
 interface AuthContext {
   user: JwtPayload | null
   isLoading: boolean
+  isError: boolean
 }
 
 const authContext = createContext<AuthContext | undefined>(undefined)
 
 export const AuthProvider = ({ children }: { children: ReactNode }) => {
-  const [user, setUser] = useState<JwtPayload | null>({
-    email: "une@example.com",
-    name: "Une",
-    userId: 1,
+  const { data, error, isLoading } = useSWR("profile", authService.getProfile, {
+    refreshInterval: 10000,
   })
-  const [isLoading, setIsLoading] = useState<boolean>(true)
-
+  const user = (data?.ok ? data.profile : null) ?? null
+  const isError = !!error
   return (
-    <authContext.Provider value={{ user, isLoading }}>
+    <authContext.Provider value={{ user, isLoading, isError }}>
       {children}
     </authContext.Provider>
   )

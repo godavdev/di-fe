@@ -14,6 +14,7 @@ import { authService } from "@/feats/auth/auth-service"
 import { zodResolver } from "@hookform/resolvers/zod"
 import Link from "next/link"
 import { useForm } from "react-hook-form"
+import { mutate } from "swr"
 import z from "zod"
 
 const signInSchema = z.object({
@@ -39,6 +40,7 @@ const SigninForm = () => {
       return
     }
     form.reset()
+    void mutate("profile")
     alert("Usuario ha iniciado sesión con éxito")
   })
 

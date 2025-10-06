@@ -1,4 +1,5 @@
 import { API_URL } from "../shared/api-url"
+import { JwtPayload } from "./jwt-payload"
 
 export const authService = {
   signup: async (data: { email: string; password: string; name: string }) => {
@@ -41,9 +42,10 @@ export const authService = {
     })
     if (!response.ok) {
       localStorage.removeItem("token")
+      
       return { ok: false }
     }
-    const json = await response.json()
+    const json: JwtPayload = await response.json()
     return { ok: true, profile: json }
   },
 }

@@ -1,4 +1,3 @@
-"use client"
 import {
   Card,
   CardContent,
@@ -8,14 +7,10 @@ import {
 } from "@/components/ui/card"
 import React from "react"
 import SigninForm from "./components/signin-form"
-import { useAuth } from "@/app/context/auth-context"
 
 const SignInPage = () => {
-  const { user, isLoading } = useAuth()
-
   return (
     <div className="flex-1 flex w-full h-full items-center justify-center flex-col">
-      {user?.name}
       <Card className="w-full max-w-lg">
         <CardHeader>
           <CardTitle>Iniciar sesión</CardTitle>
